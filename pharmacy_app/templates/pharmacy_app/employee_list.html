@@ -1,0 +1,60 @@
+{% extends 'pharmacy_app/base.html' %}
+
+{% block title %}Employees{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-users"></i> Employee Management</h2>
+        <a href="{% url 'employee_add' %}" class="btn btn-primary">
+            <i class="fas fa-user-plus"></i> Add Employee
+        </a>
+    </div>
+    
+    <!-- Employees Table -->
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-list"></i> All Employees
+        </div>
+        <div class="card-body">
+            {% if employees %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Username</th>
+                            <th>CNIC</th>
+                            <th>Contact</th>
+                            <th>Joined Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for employee in employees %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td><strong>{{ employee.user.get_full_name }}</strong></td>
+                            <td><code>{{ employee.user.username }}</code></td>
+                            <td>{{ employee.cnic }}</td>
+                            <td>{{ employee.contact }}</td>
+                            <td>{{ employee.created_at|date:"Y-m-d" }}</td>
+                            <td>
+                                <a href="{% url 'employee_delete' employee.pk %}" 
+                                   class="btn btn-sm btn-danger" title="Delete">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-center text-muted">No employees found.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

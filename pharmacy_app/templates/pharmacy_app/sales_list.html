@@ -1,0 +1,79 @@
+{% extends 'pharmacy_app/base.html' %}
+
+{% block title %}Sales{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-shopping-cart"></i> Sales Records</h2>
+        <a href="{% url 'sale_add' %}" class="btn btn-success">
+            <i class="fas fa-plus"></i> Record Sale
+        </a>
+    </div>
+    
+    <!-- Total Revenue Card -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card stat-card success">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-2">Total Revenue</h6>
+                            <h2 class="mb-0">Rs. {{ total_revenue|floatformat:2 }}</h2>
+                        </div>
+                        <div class="fs-1 text-success">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Sales Table -->
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-list"></i> All Sales
+        </div>
+        <div class="card-body">
+            {% if sales %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Medicine</th>
+                            <th>Quantity</th>
+                            <th>Total Price (Rs.)</th>
+                            <th>Sold By</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for sale in sales %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td><strong>{{ sale.medicine.name }}</strong></td>
+                            <td>{{ sale.quantity }}</td>
+                            <td>{{ sale.total_price|floatformat:2 }}</td>
+                            <td>{{ sale.sold_by.get_full_name|default:sale.sold_by.username }}</td>
+                            <td>{{ sale.sale_date|date:"Y-m-d H:i" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th colspan="3" class="text-end">Total:</th>
+                            <th>Rs. {{ total_revenue|floatformat:2 }}</th>
+                            <th colspan="2"></th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-center text-muted">No sales recorded yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
